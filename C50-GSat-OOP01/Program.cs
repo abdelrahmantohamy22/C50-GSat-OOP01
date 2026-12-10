@@ -10,6 +10,28 @@ namespace C50_GSat_OOP01
     internal class Program
     {
 
+        #region  Create a DeliveryAddress struct with:
+        public struct DeliveryAddress
+        {
+           public string city;
+           public string street;
+            public int buildingNumber;
+            public DeliveryAddress(string city, string street, int buildingNumber)
+            {
+               this.city = city;
+                this.street = street;
+                this.buildingNumber = buildingNumber;
+            }
+            public string GetFullAddress()
+            {
+                return $"{city}, {street} ,{buildingNumber}";
+            }
+
+        }
+        #endregion
+
+
+
         static void Main(string[] args)
         {
             #region Question 1
@@ -32,7 +54,19 @@ namespace C50_GSat_OOP01
             //Better encapsulation &flexibility: Internal representation can change(such as computing DeliveryFee from Weight) without changing how external code uses Shipment.
             #endregion
 
+            #region Smart Delivery Management System
 
+            DeliveryAddress deliveryAddress01 = new DeliveryAddress("cairo","shoubra",123);
+            DeliveryAddress deliveryAddress02 = deliveryAddress01;
+            deliveryAddress02.city = "alex";
+            deliveryAddress02.street = "elagamy";
+            deliveryAddress02.buildingNumber = 456;
+            Console.WriteLine("Original: " + deliveryAddress01.GetFullAddress());
+            Console.WriteLine("Copy: " + deliveryAddress02.GetFullAddress());
+
+
+
+            #endregion
 
 
         }
